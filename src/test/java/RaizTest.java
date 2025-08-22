@@ -16,7 +16,7 @@ public class RaizTest extends BaseTest {
     }
 
     @Test
-    @DisplayName("Testes de raiz quadrada - Data Driven")
+    @DisplayName("Testes de Raiz Quadrada - Data Driven")
     public void testRaiz() throws Exception {
         ObjectMapper mapper = new ObjectMapper();
         List<RaizData> testData = mapper.readValue(
@@ -28,7 +28,7 @@ public class RaizTest extends BaseTest {
             // Limpar visor
             driver.findElement(AppiumBy.accessibilityId("clear")).click();
 
-            // Clicar no botão raiz quadrada
+            // Botão raiz quadrada
             driver.findElement(AppiumBy.accessibilityId("square root")).click();
 
             // Digitar valor
@@ -36,14 +36,14 @@ public class RaizTest extends BaseTest {
                 driver.findElement(AppiumBy.accessibilityId(String.valueOf(c))).click();
             }
 
-            // Clicar em igual
+            // Igual
             driver.findElement(AppiumBy.accessibilityId("equals")).click();
 
             // Validar resultado
             String result = driver.findElement(AppiumBy.id("com.google.android.calculator:id/result_final")).getText();
             assertEquals(data.resultadoEsperado, result);
 
-            // Limpar visor novamente
+            // Limpar visor
             driver.findElement(AppiumBy.accessibilityId("clear")).click();
         }
     }

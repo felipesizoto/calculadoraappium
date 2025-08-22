@@ -11,13 +11,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class PercentualTest extends BaseTest {
 
     static class PercentualData {
-        public String valorBase;
-        public String percentual;
+        public String valor;
         public String resultadoEsperado;
     }
 
     @Test
-    @DisplayName("Testes de percentual - Data Driven")
+    @DisplayName("Testes de Percentual - Data Driven")
     public void testPercentual() throws Exception {
         ObjectMapper mapper = new ObjectMapper();
         List<PercentualData> testData = mapper.readValue(
@@ -26,28 +25,25 @@ public class PercentualTest extends BaseTest {
         );
 
         for (PercentualData data : testData) {
-            // Digitar valor base
-            for (char c : data.valorBase.toCharArray()) {
-                driver.findElement(AppiumBy.accessibilityId(String.valueOf(c))).click();
+            // Limpar visor
+            driver.findElement(AppiumBy.id("com.google.android.calculator:id/clr")).click();
+
+            // Digitar valor
+            for (char c : data.valor.toCharArray()) {
+                driver.findElement(AppiumBy.id("com.google.android.calculator:id/digit_" + c)).click();
             }
 
-            // Botão multiplicar
-            driver.findElement(AppiumBy.accessibilityId("multiply")).click();
-
-            // Digitar percentual
-            for (char c : data.percentual.toCharArray()) {
-                driver.findElement(AppiumBy.accessibilityId(String.valueOf(c))).click();
-            }
-
-            // Botão percentual e igual
+            // Botão %
             driver.findElement(AppiumBy.accessibilityId("percent")).click();
+
+            // Igual
             driver.findElement(AppiumBy.accessibilityId("equals")).click();
 
             // Validar resultado
             String result = driver.findElement(AppiumBy.id("com.google.android.calculator:id/result_final")).getText();
             assertEquals(data.resultadoEsperado, result);
 
-            // Limpar visor
+            // Limpar visor novamente
             driver.findElement(AppiumBy.accessibilityId("clear")).click();
         }
     }

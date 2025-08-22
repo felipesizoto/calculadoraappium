@@ -26,6 +26,9 @@ public class ElevadoTest extends BaseTest {
         );
 
         for (ElevadoData data : testData) {
+            // Limpar visor
+            driver.findElement(AppiumBy.accessibilityId("clear")).click();
+
             // Digitar valor base
             for (char c : data.valorBase.toCharArray()) {
                 driver.findElement(AppiumBy.accessibilityId(String.valueOf(c))).click();

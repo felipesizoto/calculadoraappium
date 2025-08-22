@@ -1,5 +1,5 @@
 [
-  { "valorBase": "150", "percentual": "20", "resultadoEsperado": "30" },
-  { "valorBase": "80", "percentual": "50", "resultadoEsperado": "40" },
-  { "valorBase": "200", "percentual": "10", "resultadoEsperado": "20" }
+  { "valor": "200", "resultadoEsperado": "2" },
+  { "valor": "150", "resultadoEsperado": "1.5" },
+  { "valor": "50",  "resultadoEsperado": "0.5" }
 ]

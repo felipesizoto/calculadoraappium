@@ -1,0 +1,5 @@
+[
+  { "numero": "3", "resultadoEsperado": "6" },
+  { "numero": "5", "resultadoEsperado": "120" },
+  { "numero": "7", "resultadoEsperado": "5040" }
+]
